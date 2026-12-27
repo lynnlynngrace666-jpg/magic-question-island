@@ -1067,6 +1067,65 @@ const icon=k=>'<i>'+svg(k)+'</i>',toy=k=>'<canvas data-toy="'+k+'"></canvas>';
 function decorate(scope){scope.querySelectorAll('[data-icon]').forEach(i=>i.innerHTML=svg(i.dataset.icon));scope.querySelectorAll('[data-toy]').forEach(c=>{c.width=c.height=170;Toys.draw(c.getContext('2d'),c.dataset.toy,85,85,170)})}
 // The index holds only strings and the byte ranges of the original MP3s.
 // Every level needs just one vocabulary request. Never decode all 220 on launch.
+// Images, fonts, and the original narration are fixed to a reviewed release.
+// A second route can finish a slow transfer. Scripts always come from this site.
+const mirror='https://cdn.jsdelivr.net/gh/lynnlynngrace666-jpg/magic-question-island@77243b5091fcaffd7cd70204a3813462d666ed3d/bear/';
+const fingerprints={"arcade-e72ba329f.mp3":"sha256-5yujKfSkZDJ+FYMH4NGGrTxf7NxWomWMqhJSM6FEBnA=","cub-7b877c6ac.webp":"sha256-e4d8as+KDEpPQRlUk8mdn3xN+nWVgUlSvu14fiVHqJg=","logo-7961aa0ac.webp":"sha256-eWGqCsH7/G+xbOWQz8TPY9gLxyId38pL93jDSJc4zGk=","music-74156ec63.mp3":"sha256-dBVuxjRxCyP19prqlpyDHrBA8TGY5ICExSs3sQJd1ZE=","nunito-6ffe79f74.woff2":"sha256-b/5590aBovsu6iAeP76/rHAcPg9ik6Z6HPzZcXEVQ7g=","r0-7a885ed2d.webp":"sha256-eohe0tIOu7IQg6dsFfrJ9SuDTg5d6m6rh6YfBXUi1s0=","r1-6d60323ec.webp":"sha256-bWAyPs7U5SgQgoL7AObvRej9KXsKD7y2y7DIRvvsSgM=","r2-192d55926.webp":"sha256-GS1VkmBcx2oW31trm+PFADiaw3nIfT1YP7VtSIrQx7o=","r3-f0c3e2a18.webp":"sha256-8MPioYvoy95UtNxkJIH8ywEr/W2Bzzn7X2uI7JcQPns=","r4-366bdc876.webp":"sha256-Nmvch22mypq7Jih3tTcEtia1NWBggZzpUCEMcS9tyvY=","r5-39457acde.webp":"sha256-OUV6ze0LYdEuESYZUq4HdXU8BNpMATkONA/L1pvemss=","speech-01-05a074833.bin":"sha256-BaB0gzvnYcbNEF7Y3eRDglCZxcIKyGdMoltHIr6RMjk=","speech-02-951de4214.bin":"sha256-lR3kIUh0/1b6wXnIxeki0B2HwkKu7+N4QTZAQo71bkI=","speech-03-8deeb66d2.bin":"sha256-je62bSl7WALHEW6xW1ZE+PXjaZxUEHLKPOhmzwNzjJc=","speech-04-dd3a350b6.bin":"sha256-3To1C2pqxlZ1pzEunkklTRz74Wpqb+Uv+VzBW0OcMz4=","speech-05-e1067d1e0.bin":"sha256-4QZ9Hg6/ryN+bKKUIoOeqwIGDA4ivDKxgZ/ZkFO315c=","speech-06-0848e4f46.bin":"sha256-CEjk9GMO9/BdIqoWZp5uIpNGiE4vkdrLj4wiMz5VNtM=","speech-07-bfa72bede.bin":"sha256-v6cr7eSFqtxnCcMDrIUsqFhR0UAqUvjUQdpoOLJ4BN4=","speech-08-ee7b5e834.bin":"sha256-7nteg0fuVS6I1dYXWYHXhe8ZGIKQwitjzkIstcufpTI=","speech-09-89640dab5.bin":"sha256-iWQNq1NPlSOgZhTxSfqs/bQa7IUmG2MhQJmMo7o/k7c=","speech-10-05cc3cc5e.bin":"sha256-Bcw8xeoIDvOZxwpW0Cdy07puWVVUIlstPSKJig0hRB8=","speech-11-bc7075262.bin":"sha256-vHB1JisLlTYkT+iCLsVXGrMgmxL9CbRmk32NpNOvceY=","speech-12-2336e3b53.bin":"sha256-IzbjtTYsIm3hWzjEfQF6Te4s5TksFUdpMCUiGc/I/xM=","speech-13-61aaba318.bin":"sha256-Yaq6MYPfwkd5/Usf6RebIwF58A2va2plzPnqQAjCFgY=","speech-14-30fced272.bin":"sha256-MPztJy3pWVIW5xcCkN5KCm0y+hUvfR2UvRW9QXn8EmA=","speech-15-ef9c4d311.bin":"sha256-75xNMRRahCr9U3A0nn2unZKxTQCdIORuMdwANCEkKls=","speech-16-5ce9a6f10.bin":"sha256-XOmm8Q9Nwcy4DUWQY1jkxMFz4c8DPj6/Y/TUcc9This=","speech-17-b2633a5f2.bin":"sha256-smM6Xy5UtS2K6OgIs7JuByh5RgGO4mfMt19qyEZCHZA=","touch-f01b75840.png":"sha256-8Bt1hA5P/6gf5dWHnZ7U1ZysyXFOoWDZbAjQBtvQL3U=","w0-63f694a32.webp":"sha256-Y/aUoy5U2Ktbm5hASeEBhRnDKR0uLDkXjDJQdmy7RDw=","w1-606017f3b.webp":"sha256-YGAX872piV15ZBTzEce0khL+KGjM23ebfJQed4aLZK0=","w2-b48428af1.webp":"sha256-tIQorxwAXduEl66knxfsslzcQ1uE5w8FGgFiMDavv6g=","w3-a1c4aa58d.webp":"sha256-ocSqWNyoPKh/IqWHeFvC8MBgimxceQ9Ie1dwGfeg4kQ=","w4-ff3e10ae2.webp":"sha256-/z4QriEvhBwUQxyx+Kec7HwCrMX9FFE8cRwshCwQzj4="},inflight=new Map();
+const useMirror=location.protocol==='https:'&&location.hostname==='lynnlynngrace666-jpg.github.io';
+const localStore=async()=>{try{return await caches.open(offlineName)}catch{return null}};
+let priorityRoute=0;
+function fileData(name,len,background=false){
+ if(inflight.has(name))return inflight.get(name);
+ const task=(async()=>{
+  const store=await localStore();
+  if(store){
+   try{const cached=await store.match(name);if(cached){
+    const bytes=await cached.arrayBuffer();if(bytes.byteLength===len)return bytes;await store.delete(name)
+   }}catch{}
+  }
+  let controllers=[],settled=false;
+  async function tryRoute(remote){
+   const c=new AbortController();controllers.push(c);
+   const timer=setTimeout(()=>c.abort(),background?58000:32000);
+   try{
+    const url=remote?mirror+name:name;
+    const r=await fetch(url,{cache:'force-cache',signal:c.signal,credentials:'omit',referrerPolicy:'no-referrer',...(remote?{integrity:fingerprints[name]}:{})});
+    if(!r.ok)throw Error('status '+r.status);
+    const data=await r.arrayBuffer();
+    if(len!==data.byteLength)throw Error('length');
+    if(!settled){settled=true;priorityRoute=remote?1:0}
+    return data
+   }finally{clearTimeout(timer)}
+  }
+  const prefer=useMirror&&(priorityRoute||background);
+  let data;
+  if(!useMirror)data=await tryRoute(false);
+  else{
+   let timer,wake;
+   const signal=new Promise(ok=>{wake=ok;timer=setTimeout(ok,background?8000:2400)});
+   const first=tryRoute(prefer).catch(err=>{wake();throw err});
+   const fallback=signal.then(()=>{if(settled)throw Error('done');return tryRoute(!prefer)});
+   try{data=await Promise.any([first,fallback])}finally{clearTimeout(timer);controllers.forEach(c=>c.abort())}
+  }
+  if(store){
+   const mime={mp3:'audio/mpeg',webp:'image/webp',png:'image/png',woff2:'font/woff2',bin:'application/octet-stream'}[name.split('.').pop()];
+   const write=store.put(name,new Response(data.slice(0),{headers:{'Content-Type':mime}})).catch(()=>{});
+   if(background)await write
+  }
+  return data
+ })().finally(()=>inflight.delete(name));
+ inflight.set(name,task);return task
+}
+async function download(url,len){
+ let data;
+ try{data=await fileData(url,len)}catch(e){
+  if(!navigator.onLine)throw e;
+  await new Promise(resolve=>setTimeout(resolve,500));
+  data=await fileData(url,len)
+ }
+ readyPacks.add(url);return data
+}
+
 const pics={},binaries=new Map(),images=new Map(),readyPacks=new Set();
 function picture(k){
  if(images.has(k))return images.get(k);
@@ -1075,29 +1134,22 @@ function picture(k){
   let alarm;
   const fail=()=>{clearTimeout(alarm);if(pics[k]===i)images.delete(k);no(Error(k))};
   i.onload=()=>{clearTimeout(alarm);ok(i)};i.onerror=fail;
-  alarm=setTimeout(fail,18000);i.src=art[k]
+  alarm=setTimeout(fail,39000);i.src=art[k];
+  if(useMirror)setTimeout(()=>{
+   if(i.naturalWidth||pics[k]!==i)return;
+   fileData(art[k],localFiles[art[k]]).then(data=>{
+    if(i.naturalWidth||pics[k]!==i)return;
+    const object=URL.createObjectURL(new Blob([data],{type:'image/webp'}));i.src=object;
+    if(k==='cub'||k==='logo')$(k).src=object;
+    if(k==='w0')home.querySelector('.sky').style.backgroundImage='url('+object+')'
+   }).catch(()=>{})
+  },4200)
  });
  images.set(k,p);return p
 }
 for(const k of ['logo','cub','w0'])picture(k).catch(()=>{});
 $('logo').src=art.logo;$('cub').src=art.cub;
 home.querySelector('.sky').style.backgroundImage='url('+art.w0+')';decorate(document);
-async function download(url,length){
- for(let n=0;n<2;n++){
-  const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),11000);
-  try{
-   const r=await fetch(url,{signal:controller.signal,cache:n?'reload':'force-cache'});
-   if(!r.ok)throw Error('status '+r.status);
-   const buf=await r.arrayBuffer();
-   if(buf.byteLength!==length)throw Error('incomplete');
-   readyPacks.add(url);
-   return buf
-  }catch(e){
-   if(n||!navigator.onLine)throw e;
-   await new Promise(r=>setTimeout(r,360))
-  }finally{clearTimeout(timeout)}
- }
-}
 function binary([url,size]){
  if(!binaries.has(url)){
   binaries.set(url,download(url,size).catch(e=>{binaries.delete(url);throw e}))
@@ -1198,7 +1250,7 @@ function goHome(){if(mode==='play'&&stage&&panel!=='summary'&&state.checkpoints[
 function help(){
  overlay('help',head('小熊怎么玩？')+'<div class="help">'+toy('coin')+'<p>跑着吃金币，起跳顶单词砖。<br><small>普通金币 10 分，单词 100 分，跳顶 150 分。</small></p>'+toy('poop')+'<p>沿着金币跳过便便。<br><small>第一关顶到蘑菇会获得一次保护。</small></p>'+toy('star')+'<p>单读不停跑，双读跟词卡。<br><small>点画面或按空格起跳，暂停后可切换模式。</small></p>'+toy('chest')+'<p>集齐单词，听音选词开宝箱。<br><small>答错的词会自动收入单词本的复习区。</small></p></div><div class="row">'+btn('close','知道啦','sun','check')+'</div>')}
 // On-demand download for a classroom or a weak connection. Only game assets live in here.
-const offlineName='mommybear-dolch-220-d57afb67ab';
+const offlineName='mommybear-dolch-220-0fe5af3bc4';
 const localFiles={"arcade-e72ba329f.mp3":512878,"cub-7b877c6ac.webp":104276,"logo-7961aa0ac.webp":67430,"music-74156ec63.mp3":561049,"nunito-6ffe79f74.woff2":17636,"r0-7a885ed2d.webp":29842,"r1-6d60323ec.webp":33108,"r2-192d55926.webp":26814,"r3-f0c3e2a18.webp":32780,"r4-366bdc876.webp":32334,"r5-39457acde.webp":30254,"speech-01-05a074833.bin":216303,"speech-02-951de4214.bin":235113,"speech-03-8deeb66d2.bin":154652,"speech-04-dd3a350b6.bin":199919,"speech-05-e1067d1e0.bin":199919,"speech-06-0848e4f46.bin":204935,"speech-07-bfa72bede.bin":204935,"speech-08-ee7b5e834.bin":208738,"speech-09-89640dab5.bin":216262,"speech-10-05cc3cc5e.bin":209951,"speech-11-bc7075262.bin":187338,"speech-12-2336e3b53.bin":186084,"speech-13-61aaba318.bin":176011,"speech-14-30fced272.bin":179773,"speech-15-ef9c4d311.bin":212500,"speech-16-5ce9a6f10.bin":217516,"speech-17-b2633a5f2.bin":214967,"touch-f01b75840.png":17007,"w0-63f694a32.webp":87028,"w1-606017f3b.webp":86718,"w2-b48428af1.webp":77866,"w3-a1c4aa58d.webp":96076,"w4-ff3e10ae2.webp":109232};
 const supportsCache='serviceWorker' in navigator && 'caches' in window && isSecureContext;
 let cachePhase='idle',cachePercent=0;
@@ -1232,21 +1284,27 @@ async function downloadGame(){
  try{
   await Promise.race([enableCache(),new Promise((_,fail)=>setTimeout(()=>fail(Error('install')),18000))]);
   const cache=await caches.open(offlineName);
-  const queue=['./',...Object.keys(localFiles)],total=queue.length;let complete=0,missing=0;
+  const queue=['./',...new Set([PACK.packs[state.current][0],art.logo,art.cub,art.w0,...groupArt(state.current),...Object.keys(localFiles).filter(x=>!x.endsWith('.mp3')),...Object.keys(localFiles).filter(x=>x.endsWith('.mp3'))])],total=queue.length;let complete=0,missing=0;const retried=new Set();
   async function saveOne(name){
    if(await cache.match(name))return;
-   const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),23000);
-   try{
-    const res=await fetch(name,{signal:controller.signal,cache:'force-cache'});
-    if(res.status!==200)throw Error('fetch');
-    if(name!=='./'&&(await res.clone().arrayBuffer()).byteLength!==localFiles[name])throw Error('size');
-    await cache.put(name,res)
-   }finally{clearTimeout(timer)}
+   if(name==='./'){
+    const r=await fetch('./',{cache:'force-cache'});
+    if(!r.ok)throw Error('offline page');
+    await cache.put('./',r);return
+   }
+   const data=await fileData(name,localFiles[name],true);
+   if(!(await cache.match(name))){
+    const type={mp3:'audio/mpeg',webp:'image/webp',png:'image/png',woff2:'font/woff2',bin:'application/octet-stream'}[name.split('.').pop()];
+    await cache.put(name,new Response(data.slice(0),{headers:{'Content-Type':type}}))
+   }
   }
   async function worker(){
    while(queue.length){
     const name=queue.shift();
-    try{await saveOne(name);complete++}catch{missing++;if(!navigator.onLine)break}
+    try{await saveOne(name);complete++}catch{
+     if(!navigator.onLine){missing++;break}
+     if(!retried.has(name)){retried.add(name);queue.push(name)}else missing++
+    }
     cachePercent=Math.floor(complete*100/total);updateCacheBtn()
    }
   }
