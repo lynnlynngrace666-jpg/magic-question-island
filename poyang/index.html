@@ -4597,6 +4597,9 @@ function frame(now){
  if(mode==='play')overlay();barrage.update(dt);shore.update(dt);clash.update(t,dt,duels,transfers);trails.update(t,dt,[...units,...transfers,...(mail?[mail]:[])]);surface(t,dt,units);water(t);renderer.render(scene,cam)
 }
 requestAnimationFrame(frame);clearTimeout(window.boot17);document.getElementById('load17').remove()
+if ('serviceWorker' in navigator && (location.protocol==='https:' || location.hostname==='127.0.0.1')) {
+ window.addEventListener('load',()=>{navigator.serviceWorker.register('./sw.js',{scope:'./'}).catch(()=>{})},{once:true})
+}
 })();
 </script></html>
 <!-- THIRD PARTY NOTICES
