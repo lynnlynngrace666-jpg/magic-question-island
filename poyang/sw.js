@@ -1,32 +1,52 @@
-// Only handles the two document URLs in the Poyang game directory.
-const home = self.registration.scope
-const entry = new URL('index.html',home).href
-const bucket = 'poyang-document-1'
-async function keep(response) {
-  if (response.status !== 200 || response.redirected ||
-      !response.headers.get('content-type')?.includes('text/html')) return
-  if (!(await response.clone().text()).includes('id="helm15"')) return
-  const storage = await caches.open(bucket)
-  await storage.put(home, response)
+// Cache only this game. The other games on this Pages site have separate versions.
+const home = self.registration.scope, entry = home+'index.html';
+const scene='battle-6033f45285.js',audio='fx-557ce25bba.js';
+const bucket='poyang-play-'+scene;
+const assets=new Set([home+scene,home+audio]);
+async function prime(c,url) {
+ const r=await fetch(url,{cache:'force-cache'})
+ if (!r.ok||r.redirected||!r.headers.get('content-type')?.includes('javascript')) throw new Error('Asset unavailable')
+ await c.put(url,r)
 }
-self.addEventListener('install', e => e.waitUntil((async () => {
-  try { await keep(await fetch(home, {cache:'force-cache'})) } catch (_) {}
-  await self.skipWaiting()
+async function saveIndex(c,res) {
+ if (res.status!==200||res.redirected||!res.headers.get('content-type')?.includes('text/html'))return false;
+ if (!(await res.clone().text()).includes(scene))return false;
+ await c.put(home,res);return true
+}
+self.addEventListener('install', e=>e.waitUntil((async()=>{
+ const c=await caches.open(bucket)
+ const page=await fetch(home,{cache:'force-cache'})
+ await prime(c,home+scene)
+ if(!await saveIndex(c,page))await saveIndex(c,await fetch(home,{cache:'reload'}))
+ await self.skipWaiting()
 })()))
-self.addEventListener('activate', e => e.waitUntil(self.clients.claim()))
-self.addEventListener('fetch', e => {
-  const r=e.request
-  if (r.method !== 'GET' || r.mode !== 'navigate' ||
-      (r.url !== home && r.url !== entry)) return
-  const saved = caches.open(bucket).then(c=>c.match(home)).catch(()=>undefined)
-  const fresh = fetch(r)
-  // Refresh the local copy in the background even when the mobile connection is slow.
-  e.waitUntil(fresh.then(res=>keep(res.clone())).catch(()=>{}))
-  e.respondWith((async()=>{
-    const cached=await saved
-    if (!cached) return fresh
-    const online=fresh.then(res=>res.ok ? res : cached,()=>cached)
-    if (r.cache==='reload' || r.cache==='no-cache') return online
-    return Promise.race([online,new Promise(resolve=>setTimeout(()=>resolve(cached),750))])
-  })())
+self.addEventListener('activate', e=>e.waitUntil((async()=>{
+ await self.clients.claim()
+ const c=await caches.open(bucket)
+ if(await c.match(home)) {
+  for(const key of await caches.keys())if(key!==bucket&&(key.startsWith('poyang-play-')||key==='poyang-document-1'))await caches.delete(key)
+ }
+})()))
+self.addEventListener('message', e=>{
+ if (e.data==='audioReady')e.waitUntil(caches.open(bucket).then(async c=>{
+   if (!await c.match(home+audio)) await prime(c,home+audio)
+ }).catch(()=>{}))
+})
+self.addEventListener('fetch',e=>{
+ const req=e.request,url=req.url
+ if(req.method!=='GET')return
+ if(assets.has(url)){
+  e.respondWith(caches.open(bucket).then(c=>c.match(url)).catch(()=>null).then(saved=>saved||fetch(req)));return
+ }
+ if(req.mode!=='navigate'||(url!==home&&url!==entry))return;
+ const cached=caches.open(bucket).then(c=>c.match(home)).catch(()=>null)
+ const refresh=fetch(req)
+ e.waitUntil(refresh.then(r=>{const copy=r.clone();return caches.open(bucket).then(c=>saveIndex(c,copy))}).catch(()=>{}))
+ e.respondWith((async()=>{
+  const local=await cached
+  if (!local)return refresh
+  const safe=refresh.then(r=>r.ok?r:local,()=>local)
+  if (req.cache==='reload'||req.cache==='no-cache')return safe
+  return Promise.race([safe,new Promise(resolve=>setTimeout(()=>resolve(local),120))])
+ })())
 })
