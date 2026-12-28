@@ -1,14 +1,14 @@
 const root=self.registration.scope;
-const shell='mb-hz3b-shell-3bd72a3d8b7e';
+const shell='mb-hz3b-shell-900db655995b';
 const key=root+'index.html';
 const dataName='mb-hz3b-data-4ae947859066ea8183089c8d1ae0d55b711e3edb';
 self.addEventListener('install',ev=>ev.waitUntil((async()=>{
  const c=await caches.open(shell);
  let html=await fetch(root,{cache:'force-cache'});
- if(!html.ok||!(await html.clone().text()).includes('data-hzrelease="3bd72a3d8b7e"')) html=await fetch(key,{cache:'reload'});
+ if(!html.ok||!(await html.clone().text()).includes('data-hzrelease="900db655995b"')) html=await fetch(key,{cache:'reload'});
  if(!html.ok||!html.headers.get('content-type')?.includes('text/html'))throw Error('offline shell not ready');
  const text=await html.clone().text();
- if(!text.includes('data-hzrelease="3bd72a3d8b7e"')||!text.includes('</html>'))throw Error('release mismatch');
+ if(!text.includes('data-hzrelease="900db655995b"')||!text.includes('</html>'))throw Error('release mismatch');
  await c.put(key,html);
  await self.skipWaiting()
 })()));

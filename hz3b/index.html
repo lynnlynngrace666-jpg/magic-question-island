@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="zh-CN" data-hzrelease="3bd72a3d8b7e"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no"><meta name="theme-color" content="#7bcde1"><title>奔跑吧小熊 · 杭州篇 · 三年级下册词汇大冒险 | 伴读熊妈</title><meta name="description" content="人教版三年级下册英语 · 6 个杭州场景，19 关，114 个词条。跟着小熊跑白堤，在西湖边复习单词。">
+<!DOCTYPE html><html lang="zh-CN" data-hzrelease="900db655995b"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no"><meta name="theme-color" content="#7bcde1"><title>奔跑吧小熊 · 杭州篇 · 三年级下册词汇大冒险 | 伴读熊妈</title><meta name="description" content="人教版三年级下册英语 · 6 个杭州场景，19 关，114 个词条。跟着小熊跑白堤，在西湖边复习单词。">
 <style>
 #app.home #toast{bottom:36.2%;padding:.54em 1.14em}
 @media(orientation:landscape){#app.home #toast{bottom:32%;left:73%}}
@@ -3094,8 +3094,13 @@ function drawRun(c,s){
   if(l.done){if(l.when&&l.high&&l.hit)PlushProps.hit(c,l,x,y,elapsed);continue}
   if(l.high)PlushProps.block(c,l,x,y,elapsed);else sign(c,l,x,y)
  }
+ if(!west&&s.leaving){
+   const x=xx(s.leaving);
+   if(x>=-260)PlushProps.block(c,s.leaving,x,ground(x),elapsed);
+   else s.leaving=null
+ }
  const fx=px+s.end-s.x;
- if(west){if(s.rush)window.drawLakeTreasure(c,s,fx,ground(fx))}else if(fx<U+160){
+ if(west){if(s.rush)window.drawLakeTreasure(c,s,fx,ground(fx))}else if(fx<U+160&&runComplete(s)){
   Toys.draw(c,'flag',fx,ground(fx)-93,200);Toys.draw(c,'chest',fx-31,ground(fx)-42,112);
   spark(c,fx-26,ground(fx)-100,13+Math.sin(elapsed*5)*3)
  }
@@ -3168,6 +3173,21 @@ function advanceBits(bits,d){
  }
  bits.length=live
 }
+function runComplete(s){
+ return s.got===s.l.n&&s.pending.length===0&&s.items.every(a=>a.done&&(!a.high||a.hit))
+}
+function retryBlock(s,item){
+ // Keep the missed block on screen as it scrolls past. Only the live target gets relocated.
+ s.leaving={...item};
+ s.pending.shift();
+ const tail=s.pending[s.pending.length-1];
+ item.x=(tail?tail.x:item.x)+gap;
+ item.cued=false;item.retry=true;
+ s.pending.push(item);s.end=item.x+1130;
+ s.just=null;s.hud=1.65;
+ $('focus').innerHTML='<span>没顶到，前面再试！</span>';
+ $('focus').classList.add('show')
+}
 function step(s,d){
  if(s.idx===0){stepLotus(s,d);return}
  if(s.bits.length)advanceBits(s.bits,d);
@@ -3191,19 +3211,21 @@ function step(s,d){
   }
   if(!b.used&&s.x>b.x+43){b.used=true;s.money+=2;sparkBurst(s,b.x+35,160,'+2');S.fx('coin');updateHUD()}
  }
- const item=s.items[s.got];
+ const item=s.pending[0];
  if(item){
   const dist=item.x-s.x;
   if(!item.cued&&dist<=(664)){
     item.cued=true;s.hud=2.14;
     $('mission').classList.add('gone');
-    $('focus').innerHTML=`<b>${item.w}</b>`;
+    $('focus').innerHTML=`<b>${item.w}</b>${item.high?'<span>跳起来顶词</span>':''}`;
     $('focus').classList.add('show')
   }
   if(dist<55&&dist>-52&&item.high&&s.jump>=54&&!item.hit){item.hit=true;item.when=elapsed}
-  if(dist<=0&&(!item.high||item.hit||dist<=-40)){
+  if(item.high&&!item.hit&&dist<=-52){retryBlock(s,item);return}
+  if(dist<=0&&(!item.high||item.hit)){
+   s.pending.shift();
    item.done=true;s.got++;s.just=item;state.seen[item.key]=1;
-   const reward=item.high?(item.hit?10:1):5;s.money+=reward;
+   const reward=item.high?10:5;s.money+=reward;
    if(item.hit)s.guard=true;
    sparkBurst(s,s.x+70,155,'+'+reward);S.fx(item.hit?'boing':'coin');updateHUD();save();
    if(state.fast){
@@ -3229,7 +3251,7 @@ function makeStage(idx){
     coins.push({x,h})
    }
  }
- return {idx,index:idx,unit:l.unit,l,items,coins,logs,end,x:0,jump:0,v:0,money:0,got:0,guard:false,slow:0,just:null,bits:[],hud:0,message:3.6}
+ return {idx,index:idx,unit:l.unit,l,items,pending:items.slice(),coins,logs,end,x:0,jump:0,v:0,money:0,got:0,guard:false,slow:0,just:null,bits:[],hud:0,message:3.6}
 }
 
 ;
@@ -3241,7 +3263,7 @@ function rewards(s,full=false){
    return `<div class="west-tally">完美跳跃 ${s.avoided} 次　·　碰撞扣 ${s.lost} 分　·　宝箱 +20 分</div>`
  }
  let pool=missionItems[s.idx];
- return `<div class="tokens ${full?'full':''}" aria-label="${missionNames[s.idx]}">${s.items.map((item,j)=>`<span class="${j<s.got?'earned':''}">${j<s.got?pool[j%pool.length]:'·'}</span>`).join('')}</div>`
+ return `<div class="tokens ${full?'full':''}" aria-label="${missionNames[s.idx]}">${s.items.map((item,j)=>`<span class="${item.done?'earned':''}">${item.done?pool[j%pool.length]:'·'}</span>`).join('')}</div>`
 }
 function paintBonus(){
  const s=stage;let c=$('task');
@@ -3973,14 +3995,14 @@ function makeWestStage(l){
    list.forEach((n,j)=>items.push(freshGoal(l,n,r,j)))
  }
  const s={idx:0,index:0,unit:0,l,items,x:0,end:61000,jump:0,v:0,guard:false,money:0,bits:[],just:null,slow:0,got:0,round:0,lakeTime:0,hits:0,lost:0,avoided:0,arrived:false,ceremony:0,bonus:false,opened:false,openAge:0,
- record:l.items.map(()=>({col:0,hear:0,read:0,wrong:0,miss:0,quizMiss:false})),ranks:[0,0,0,0,0],left:100,cursor:0,hearts:3,streak:0,fall:null,leap:null,choice:null,lights:-1,stars:0,extras:0,losses:0,ready:false,rush:false,baked:false};
+ record:l.items.map(()=>({col:0,bumped:false,hear:0,read:0,wrong:0,miss:0,quizMiss:false})),ranks:[0,0,0,0,0],left:100,cursor:0,hearts:3,streak:0,fall:null,leap:null,choice:null,lights:-1,stars:0,extras:0,losses:0,ready:false,rush:false,baked:false};
  layCourse(s);return s
 }
 const inBloom=s=>s.got>=10&&s.ranks.every(rank=>rank>=2);
 const remainingFlowers=s=>s.ranks.reduce((n,k)=>n+(k<2),0);
 const lotusHint=a=>a.cn;
 function rankLotus(s,n){
- const a=s.record[n];s.ranks[n]=!a.col?0:a.col<2||!a.hear&&!a.read?1:Math.min(3,a.col)
+ const a=s.record[n];s.ranks[n]=!a.bumped?0:a.col<2||!a.hear&&!a.read?1:Math.min(3,a.col)
 }
 function launchLotus(s){
  if(panel!=='brief'||s.ready)return;
@@ -4031,6 +4053,7 @@ function lotusObstacles(s){
 }
 function awardLotus(s,a){
  const rec=s.record[a.n];a.hit=true;a.when=elapsed;
+ if(a.round===0)rec.bumped=true;
  rec.col++;if(a.round===1)rec.hear++;else if(a.round===2)rec.read++;
  s.just=a;s.got++;s.streak++;s.money+=10;state.seen[a.key]=1;
  if(a.round){state.tested[a.key]=1;state.right[a.key]=1;delete state.wrong[a.key]}
@@ -4046,7 +4069,16 @@ function missedLotus(s,a,wrong){
  if(wrong){rec.wrong++;state.wrong[a.key]=(state.wrong[a.key]||0)+1;state.tested[a.key]=1;save()}
  else rec.miss++;
  S.fx('tap');lotusHintBar(s,wrong?'再想一想，下次再试！':a.round?'错过啦，下一次试试！':'没顶到，再试试！',1.14,'softHint');
- // Keep three core rounds intact. Space up to three make-up targets between regular ones.
+ // Resolve every missed block before the first listening prompt.
+ if(!a.round){
+   if(!s.recovery){
+     let at=s.cursor;
+     while(at<s.cursor+2&&s.items[at]?.round===0)at++;
+     s.items.splice(at,0,freshGoal(s.l,a.n,0,a.j,true));assignPositions(s)
+   }
+   return
+ }
+ // The two choice rounds retain their own spaced retries.
  if(!s.recovery&&!a.retry&&s.extras<3&&s.cursor+2<=s.items.length){
    let at=s.cursor+2;
    while(at<=s.items.length&&(s.items[at]?.n===a.n||s.items[at-1]?.n===a.n))at++;
@@ -4060,7 +4092,7 @@ function needAnother(s){
  const candidates=shuffle(s.l.items.filter(a=>s.ranks[a.n]<2)).sort((a,b)=>
    Number(a.n===s.items[s.items.length-1]?.n)-Number(b.n===s.items[s.items.length-1]?.n)||s.ranks[a.n]-s.ranks[b.n]);
  if(!candidates.length)return;
- const n=candidates[0].n,rec=s.record[n],round=!rec.col?0:rec.hear?2:rec.read?1:(s.cursor%2+1);
+ const n=candidates[0].n,rec=s.record[n],round=!rec.bumped?0:rec.hear?2:rec.read?1:(s.cursor%2+1);
  s.items.push(freshGoal(s.l,n,round,0,true));assignPositions(s)
 }
 function resolveLotus(s,a,ok,wrong=false){
@@ -4203,7 +4235,7 @@ function mountLotus(s){
   <div class="head"><div class="introTag">${ic('flag')} 西湖白堤 · 第 1 关</div>${round('home','close','返回首页')}</div>
   <h2>让五朵荷花开起来！</h2>
   <div class="cycle">${flowerIcon(0)}${ic('next')}${flowerIcon(1)}${ic('next')}${flowerIcon(2)}${ic('next')}${flowerIcon(3)}</div>
-  <p><b>100 秒</b>内，每个词收集 <b>2 次</b>，其中至少 <b>1 次</b>自己选对。</p>
+  <p><b>100 秒</b>内，每个词都要<b>顶中</b>，再至少<b>选对 1 次</b>。</p>
   <div class="triplet">
     <div><i>1</i><b>跳起顶词</b><span>词块靠近再跳</span></div>
     <div><i>2</i><b>听音找词</b><span>点对气球</span></div>
@@ -4397,11 +4429,11 @@ function help(){
  <div class="head"><h2>小熊怎么玩？</h2>${round('close','close','返回')}</div>
  <ul class="rules">
  <li>${ic('jump')}<p><strong>点一下，跳起来</strong>轻点屏幕或按空格跳跃。点气球和灯笼选词，电脑也能按 ← →。白堤摔倒掉一颗心。连对 3 次补心，连对 5 次获得护盾。</p></li>
- <li>${ic('speaker')}<p><strong>先听清，再跟读</strong>双读会停下读两遍。单读先看词，再边跑边听。白堤要顶中或选对才跟读，点喇叭可重听。</p></li>
- <li>${ic('flag')}<p><strong>到终点，开宝箱</strong>白堤限时 100 秒，每词收集 2 次，至少 1 次自己选对。收集 10 次开铜箱，12 次开银箱，15 次全对不漏词开金箱，另送鸭粮。每关认 3 个词，不限时。答错会示范并安排再练。完成一个景点的全部关卡，就能收集一枚印章。</p></li>
+ <li>${ic('speaker')}<p><strong>先听清，再跟读</strong>双读会停下读两遍。单读先看词，再边跑边听。地面词牌跑过就读，空中词块要跳起来顶中才读。漏掉的词会再出现。</p></li>
+ <li>${ic('flag')}<p><strong>到终点，开宝箱</strong>白堤限时 100 秒，每个词都要顶中，再至少选对 1 次。收集 10 次开铜箱，12 次开银箱，15 次全对不漏词开金箱，另送鸭粮。每关认 3 个词，不限时。答错会示范并安排再练。完成一个景点的全部关卡，就能收集一枚印章。</p></li>
  <li>${ic('book')}<p><strong>期末复习</strong>从地图选关，每天一个景点。复习本能查全部 114 个词条。点「期末混练」，每单元抽 1 题，优先复习错词和没测过的词。</p></li>
  </ul>
- <p class="sub">跑过词牌就能点亮下方的小贴纸。进度保存在当前浏览器。伴读熊妈原创</p>
+ <p class="sub">收集单词就能点亮对应的贴纸。进度保存在当前浏览器。伴读熊妈原创</p>
  <button id="saveGame" class="soft" data-a="cacheAll">缓存全部关卡 · 约 4 MB</button></article>`);Route.update()
 }
 function topbar(action,title,right){return `<div class="top"><div class="row">${round(action,'back','返回')}<h2>${title}</h2></div><div class="row">${right}</div></div>`}
@@ -4479,14 +4511,15 @@ async function readCard(a){
 }
 function pause(hold=false){
  if(stage?.idx===0)stage.held=hold;
- popup('pause',`<article class="sheet compact"><h2>休息一下</h2><p class="sub">${getTitle(stage.idx)}　·　${stage.idx===0?'收集 '+stage.got+' 次 · 还剩 '+Math.ceil(stage.left)+' 秒':"已遇见 "+stage.got+" 个词"}</p>
+ popup('pause',`<article class="sheet compact"><h2>休息一下</h2><p class="sub">${getTitle(stage.idx)}　·　${stage.idx===0?'收集 '+stage.got+' 次 · 还剩 '+Math.ceil(stage.left)+' 秒':"已收集 "+stage.got+" 个词"}</p>
  ${toggles()}<div class="row options">${btn('bgm',ic(state.bgm?'music':'mute')+'音乐'+(state.bgm?'开':'关'),'soft')}${btn('fx',ic('speaker')+'音效'+(state.fx?'开':'关'),'soft')}</div>
  ${btn(hold?'backcard':'resume',ic('play')+'继续冒险','big')}
  <div class="row">${btn('map',ic('map')+'选关','plain')}${btn('restart',ic('again')+'重玩','plain')}${btn('home',ic('home')+'首页','plain')}</div></article>`)
 }
 function beginQuiz(s){
  if(s.idx===0){startQuiz(lotusFinalWords(s),false);return}
- const pool=shuffle(s.idx===0?s.l.items:s.items).sort((a,b)=> (+!!state.wrong[b.key]- +!!state.wrong[a.key])||(+!!state.tested[a.key]- +!!state.tested[b.key]));
+ if(!runComplete(s))return;
+ const pool=shuffle(s.items).sort((a,b)=> (+!!state.wrong[b.key]- +!!state.wrong[a.key])||(+!!state.tested[a.key]- +!!state.tested[b.key]));
  startQuiz(pool.slice(0,3),false);
 }
 function startQuiz(items,practice,mix=false){
@@ -4538,7 +4571,7 @@ function result(q){
  if(q.practice){
   popup('summary',`<article class="sheet compact">${imageEl('r4','happy')}<h2>${q.mix?'六个单元练完啦！':'复习完成！'}</h2><p class="sub">这一轮首次认对 ${q.correct} / ${q.base} 个词<br>复习本里还有 ${countWrong()} 个错词</p>${q.mix?btn('againmix','再练 6 题','big'):''}${btn('library','回到复习本',q.mix?'soft':'big')}${btn('home','回首页','plain')}</article>`);S.fx('win');return
  }
- const s=stage,k=s.unit,prev=painted(k);if(s.idx===0){completeLotus(s,q);return}state.done[s.idx]=1;state.scores[s.idx]=Math.max(state.scores[s.idx]||0,s.money);
+ const s=stage,k=s.unit,prev=painted(k);if(s.idx===0){completeLotus(s,q);return}if(!runComplete(s))return;state.done[s.idx]=1;state.scores[s.idx]=Math.max(state.scores[s.idx]||0,s.money);
  state.current=s.idx===18?Math.max(levels.findIndex(l=>!state.done[l.idx]),0):s.idx+1;
  save();const won=painted(k),todo=needCheck().filter(a=>levels[a.idx].unit===k);
  const all=Object.keys(state.done).length===19;
@@ -4546,7 +4579,7 @@ function result(q){
  <div class="prize">${won?medal(k):toy('chest')}</div>
  <h2>${won&&!prev?'获得「'+units[k].stamp+'」印章！':all?'杭州之旅完成！':'第 '+s.l.id+' 关完成！'}</h2>
  <p class="sub">${s.idx===0?"5 个词 · 认读 15 次，去小铺喂小动物吧！":icons[s.idx]+" "+endings[s.idx]}</p>
- ${rewards(s,true)}<div class="achievements"><div><b>${s.money}</b>${s.idx===0?"金币入袋":"金币"}</div><div><b>${s.got}</b>${s.idx===0?"认读次数":"遇见的词"}</div><div><b>${q.correct} / ${q.base}</b>首次认对</div></div>
+ ${rewards(s,true)}<div class="achievements"><div><b>${s.money}</b>${s.idx===0?"金币入袋":"金币"}</div><div><b>${s.got}</b>${s.idx===0?"认读次数":"收集的词"}</div><div><b>${q.correct} / ${q.base}</b>首次认对</div></div>
  ${won&&todo.length?btn('extra','补练本单元待测词（'+todo.length+'）','soft bonus'):''}
  ${s.idx===0?`<div class="quay-win">${btn('kiosk',toy('coin')+'湖畔小铺','big')}${btn('start','下一关'+ic('play'),'cta')}</div>`:btn(s.idx===18?'map':'start',''+(s.idx===18?'杭州地图':'下一关')+ic('play'),'big')}
  <div class="row">${btn('map',ic('map')+'选关','plain')}${btn('review',ic('book')+'复习本','plain')}${btn('restart',ic('again')+'重玩','plain')}</div>
@@ -4576,7 +4609,7 @@ function act(a,el){
  if(key==='nextq'&&quiz.locked){quiz.pos++;question();return}
  if(key==='qsay'){S.speak(quiz.item.w,1,0,null,true);return}
  if(key==='say'){S.speak(words.find(w=>w.key===value).w,1,0,null,true);return}
- if(key==='repeat'){const it=stage.just||stage.items[0];S.speak(it.w,1,0,null,true);notify(it.w+' · '+it.cn,1200);return}
+ if(key==='repeat'){const it=stage.just;if(!it){notify('收集单词后可以重听',1200);return}S.speak(it.w,1,0,null,true);notify(it.w+' · '+it.cn,1200);return}
  if(key==='treasure'){westCelebrate(stage);return}
  if(key==='jump'){jump();return}
  if(key==='readagain'){readCard(stage.just);return}
