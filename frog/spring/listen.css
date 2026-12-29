@@ -1,0 +1,187 @@
+:root{color-scheme:light;--ink:#1d3553;--muted:#62738b;--primary:#254e84;--pale:#edf4fe;--line:#e4e9ef}
+*{box-sizing:border-box}
+html{min-height:100%;background:#f8f7f1}
+body{margin:0;min-height:100vh;color:var(--ink);background:radial-gradient(ellipse at 80% 100%,#e4edf7 0%,transparent 65%),linear-gradient(150deg,#fcfaf3,#f3f5f8);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+button,select,input{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button,select{border:0;background:none;cursor:pointer}
+button{display:inline-flex;align-items:center;justify-content:center;padding:0}
+button:active{transform:scale(.975)}
+button:focus-visible,label:focus-within,input:focus-visible{outline:3px solid #cf8618;outline-offset:2px}
+h1,h2,p{margin:0}
+[hidden]{display:none!important}
+.defs{position:absolute;width:0;height:0;overflow:hidden}
+.ic{width:20px;height:20px;display:block;stroke:currentColor;stroke-width:1.85;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.wrap{width:min(100% - 72px,1024px);margin:auto}
+header,.brand,.listHeading,.time,.status,.controls,.extras,.extras label,footer,.chapter{display:flex;align-items:center}
+header{height:88px;justify-content:space-between;padding:0 5px}
+.brand img{width:137px;display:block}
+.brand b{font-size:16px;font-weight:600;padding-left:16px;margin-left:15px;border-left:1px solid #d8d9d9;letter-spacing:1.5px;color:#425570}
+#help{height:44px;gap:7px;color:#4d6279;font-weight:500;font-size:15px}
+main{border-radius:26px;overflow:hidden;background:#fff;box-shadow:0 16px 45px -22px #23385335,0 0 0 1px #0d284810}
+.hero{position:relative;height:clamp(224px,26vw,290px);background:#314e6c;color:#fff9e8;isolation:isolate}
+.scene,.hero:after{position:absolute;inset:0;width:100%;height:100%;z-index:-1;object-fit:cover;object-position:53% 37%}
+.hero:after{content:"";background:linear-gradient(90deg,rgba(7,32,57,.58),rgba(10,38,72,.27) 39%,transparent 66%),linear-gradient(0deg,rgba(9,26,43,.25),transparent 50%)}
+.heroText{position:absolute;left:5.5%;bottom:14%;text-shadow:0 1px 7px #12305368}
+.chapter{font-size:15px;gap:12px;color:#ffebaf;font-weight:650;letter-spacing:1.4px;margin-bottom:7px}
+.chapter span{width:20px;height:1px;background:#ffeba6}
+.hero h1 img{width:clamp(175px,21vw,235px);display:block;filter:drop-shadow(0 3px 3px #09284d40)}
+.hero p{margin-top:8px;font:bold 19px/1.25 "Trebuchet MS",Georgia,serif;letter-spacing:.22px}
+.panels{display:grid;grid-template-columns:46% 54%;padding:34px 0 36px}
+.player{align-self:center;padding:0 12%;text-align:center;min-width:0}
+.status{justify-content:center;color:#566e89;font-weight:500;font-size:14px;gap:7px}
+.status .ic{color:#5073aa;width:18px}
+.dot{font-weight:bold}
+#trackname{font-size:clamp(24px,2.6vw,30px);line-height:1.35;margin:10px 0 17px;letter-spacing:.025em}
+.seek{--pos:0%}
+#progress{display:block;appearance:none;-webkit-appearance:none;width:100%;height:26px;margin:0;cursor:pointer;background:linear-gradient(90deg,var(--primary) 0 var(--pos),#e3e9f0 var(--pos) 100%) no-repeat center/100% 5px;border:0;touch-action:pan-y}
+#progress::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:15px;height:15px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #254e8434,0 1px 6px #23457d30;background:var(--primary)}
+#progress::-moz-range-thumb{width:14px;height:14px;border:2px solid white;border-radius:50%;background:var(--primary)}
+.time,.listHeading{justify-content:space-between}
+.time,.duration,.listHeading span{font-variant-numeric:tabular-nums;font-size:14px;color:var(--muted)}
+.controls{justify-content:center;gap:24px;margin:8px 0 13px}
+.controls button{height:48px;width:48px;color:var(--primary)}
+.controls .ic{width:26px;height:26px}
+.flip{transform:rotate(180deg)}
+#toggle{border-radius:50%;height:72px;width:72px;background:var(--primary);color:#fff;box-shadow:0 6px 18px #254e8435}
+#toggle .ic{width:32px;height:32px}
+.extras{justify-content:center;color:#495e78;gap:19px}
+.extras label{position:relative;height:42px;gap:6px;font-size:14px;font-weight:500}
+.extras label:after{content:"";height:5px;width:5px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-2px) rotate(45deg);margin-left:2px}
+.extras select{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px}
+.sep{height:16px;width:1px;background:var(--line)}
+#message{font-size:14px;line-height:1.5;color:#92462a;margin:6px 0 0}
+#message a{color:inherit}
+.list{min-width:0;border-left:1px solid var(--line);padding:0 clamp(24px,3.4vw,41px)}
+.listHeading{margin:0 8px 14px}
+.listHeading h2{font-size:19px;letter-spacing:.04em}
+#tracks{display:grid;gap:4px}
+.row{min-height:70px;display:flex;width:100%;text-align:left;border-radius:16px;gap:14px;padding:8px 14px;line-height:1.4;position:relative}
+.row[aria-current="true"]{background:var(--pale)}
+.pic{display:grid;place-items:center;flex-shrink:0;width:46px;height:46px;border-radius:14px}
+.pic svg{display:block;width:34px;height:34px}
+.info{flex:1;min-width:0}
+.info strong{display:block;font-size:17px;font-weight:600}
+.info small{display:block;font-size:13px;color:var(--muted);margin-top:3px}
+.duration{font-size:14px}
+.playmark{display:grid;place-items:center;border:1px solid #dbe4ee;border-radius:50%;color:#466487;flex-shrink:0;width:32px;height:32px}
+.playmark .ic{width:15px;height:15px}
+.row[aria-current="true"] .playmark{background:var(--primary);border-color:transparent;color:white}
+.row[aria-current="true"] .info strong{color:#204b83}
+@media (hover:hover){.row:not([aria-current="true"]):hover{background:#f7f9fb}#help:hover,.extras label:hover{color:#1262ae}#toggle:hover{background:#1d426f}}
+footer{justify-content:center;gap:12px;font-size:13px;color:#5d7188;letter-spacing:.12em;padding:24px 0 calc(26px + env(safe-area-inset-bottom))}
+footer .ic{height:12px;width:12px;color:#d4a559}
+.veil{position:fixed;inset:0;z-index:5;display:flex;padding:18px;align-items:center;justify-content:center;background:#1329468c}
+.guide{background:white;position:relative;padding:28px;border-radius:24px;max-width:400px;max-height:90vh;overflow:auto;line-height:1.65}
+.guide h2{font-size:21px}
+.guide p{font-size:15px;color:#485b71;margin-top:15px}
+.guide strong{display:block;color:var(--ink)}
+.guide .fine{font-size:14px;border-top:1px solid var(--line);padding-top:14px}
+#close{position:absolute;right:8px;top:9px;height:42px;width:42px}
+#ok{width:100%;margin-top:20px;height:46px;border-radius:16px;background:var(--primary);color:white;font-weight:600}
+@media(max-width:940px){.wrap{width:calc(100% - 44px)}.row{gap:9px;padding:8px 9px}.player{padding:0 8%}.extras{gap:12px}.list{padding:0 20px}}
+@media(max-width:760px){
+.wrap{width:100%;max-width:560px}
+header{height:64px;padding:0 18px}
+.brand img{width:109px}.brand b{font-size:14px;letter-spacing:.5px;padding-left:11px;margin-left:9px}
+#help{font-size:13px;gap:5px}#help .ic{width:17px}
+main{border-radius:20px;margin:0 10px;box-shadow:0 8px 35px #25426612}
+.hero{height:clamp(145px,43vw,216px)}.scene{object-position:60% 50%}
+.heroText{left:5%;bottom:12%}.chapter{font-size:12px;letter-spacing:.5px;gap:7px;margin-bottom:4px}.chapter span{width:13px}
+.hero h1 img{width:clamp(103px,30.5vw,158px)}.hero p{font-size:clamp(12px,3.3vw,17px);margin-top:5px;letter-spacing:0}
+.panels{display:block;padding:0}
+.player{padding:18px 24px 7px;position:relative}
+.status{font-size:12px;gap:4px}.status .ic{height:15px;width:15px}
+#trackname{font-size:22px;margin:5px 0 3px}
+#progress{height:26px;background-size:100% 4px}
+.time{font-size:12px;line-height:14px}
+.controls{margin:-2px 0 1px;gap:16px}.controls .ic{height:23px;width:23px}
+#toggle{width:58px;height:58px}#toggle .ic{width:27px;height:27px}
+.extras{gap:22px}.extras label{font-size:13px;height:38px}.extras .ic{width:17px}
+.list{padding:13px 10px 10px;border:0;border-top:1px solid var(--line)}
+.listHeading{margin:0 9px 8px}.listHeading h2{font-size:16px}.listHeading span,.duration{font-size:12px}
+#tracks{gap:2px}
+.row{min-height:62px;border-radius:13px;gap:11px;padding:8px 11px}
+.pic{width:40px;height:40px;border-radius:13px}.pic svg{width:31px;height:31px}
+.info strong{font-size:16px}.info small{font-size:12px;margin-top:2px}
+.playmark{width:28px;height:28px}.playmark .ic{height:13px;width:13px}
+footer{font-size:12px;padding:16px 0 calc(18px + env(safe-area-inset-bottom))}
+}
+@media(max-width:360px),(max-height:750px) and (max-width:760px){
+header{height:54px;padding:0 13px}.brand img{width:94px}.brand b{font-size:13px}
+main{margin:0 7px}.hero{height:136px}.hero h1 img{width:99px}.hero p{font-size:12px}.player{padding:10px 20px 2px}
+#trackname{font-size:20px;margin:3px 0 0}.controls{margin:-5px 0 0}#toggle{height:52px;width:52px}
+.list{padding:9px 7px 7px}.listHeading{margin-bottom:5px}
+.row{min-height:54px;padding:6px 7px;gap:7px}.info strong{font-size:15px}.pic{width:36px;height:36px}.info small{font-size:11px}.playmark{width:26px;height:26px}
+}
+/* The page 2 follow-along line occupies the title area, directly above the scrubber. */
+.brand img{display:block;width:79px;height:79px;object-fit:contain}
+.brand b{font-size:19px;letter-spacing:1.5px;border:0;margin-left:12px;padding:0}
+#caption{display:flex;flex-direction:column;align-items:stretch;justify-content:center;min-height:85px;margin:3px 0 4px;line-height:1.4}
+#english{color:#192f4a;font:700 26px/1.4 "Arial Rounded MT Bold","Trebuchet MS",Arial,sans-serif;white-space:nowrap}
+#english mark{background:linear-gradient(transparent 47%,#ffdf80 47% 91%,transparent 91%);color:inherit;padding:0 .06em;border-radius:.3em}
+#caption.vocab #english{font-size:31px;line-height:1.21}
+#chinese{font-size:17px;color:#3e5870;font-weight:500;margin-top:5px}
+#take{display:inline-flex;align-items:center;gap:8px;font-variant-numeric:tabular-nums}
+#take:before{content:"·";font-weight:bold}
+@media(max-width:760px){
+ .brand img{width:62px;height:62px}
+ .brand b{margin-left:7px;font-size:17px}
+ header{height:70px}
+ #caption{min-height:65px;margin:3px 0 0}
+ #english{font-size:23px;line-height:1.35}
+ #caption.vocab #english{font-size:28px}
+ #chinese{font-size:16px;margin-top:3px}
+ .player.bilingual{padding-top:13px}
+}
+@media(max-width:360px),(max-height:750px) and (max-width:760px){
+ .brand img{width:52px;height:52px}
+ .brand b{font-size:16px}
+ header{height:57px}
+ #caption{min-height:53px}
+ #english{font-size:20px}
+ #caption.vocab #english{font-size:24px}
+ #chinese{font-size:14px;margin-top:2px}
+ .player.bilingual{padding-top:8px}
+}
+
+/* Fit the two songs in the existing lesson list. */
+#trackname.song{letter-spacing:0;font-size:clamp(19px,2.05vw,25px)}
+@media(min-width:761px){
+.panels{padding:24px 0}
+.row{min-height:60px;padding-block:6px}
+#tracks{gap:2px}
+.listHeading{margin-bottom:9px}
+}
+@media(max-width:760px){
+.row{min-height:53px;padding-block:5px}
+.info small{margin-top:1px}
+#trackname.song{font-size:clamp(17px,5.15vw,22px)}
+}
+@media(max-height:820px) and (max-width:760px){
+.hero{height:clamp(125px,18.5vh,155px)}
+.row{min-height:50px;padding-block:4px}
+.list{padding-top:9px}
+}
+
+/* One stable line of lyrics with the meaning directly underneath. */
+#caption.lyrics{min-height:92px;line-height:1.32;position:relative}
+#caption.lyrics #english{font-size:27px;letter-spacing:0;line-height:1.48}
+#caption.lyrics #english span{display:inline-block;position:relative;line-height:1.22;border-radius:.29em}
+#caption.lyrics #english span.sung{background:#ffe186;color:#152f50;box-shadow:0 0 0 .085em #ffe186}
+#caption.lyrics #chinese{font-size:18px;color:#4c6379;margin-top:6px;line-height:1.45}
+#caption.lyrics #chinese .sung{color:#163e70;font-weight:700;text-decoration:underline solid #efbf42 .13em;text-underline-offset:.21em}
+#caption.lyrics.instrumental #chinese{font-size:16px;margin-top:3px}
+@media(max-width:760px){
+ #caption.lyrics{min-height:70px;margin:2px -5px 1px}
+ #caption.lyrics #english{font-size:24px}
+ #caption.lyrics #chinese{font-size:16px;margin-top:3px}
+}
+@media(max-width:360px),(max-height:750px) and (max-width:760px){
+ #caption.lyrics{min-height:60px;margin-top:0}
+ #caption.lyrics #english{font-size:21px}
+ #caption.lyrics #chinese{font-size:14px;margin-top:2px}
+}
+
+.player.singing #take{color:#196249;font-weight:700;background:#dff6e9;border-radius:1em;padding:0 .63em;line-height:1.4}
+.player.singing #take::before{content:none}
+.player.singing .status{min-height:24px}

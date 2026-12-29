@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f9f8f2">
+<meta name="format-detection" content="telephone=no">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="伴读熊妈陪你读 Spring。词汇闪卡、高频词句、看图复述、示范问答、四季歌和月份歌，点一下就能听。">
+<title>Spring 春天 · 伴读熊妈听读小站</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="listen.css">
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="defs">
+<symbol id="play" viewBox="0 0 24 24"><path d="M6 4.7c0-1.6 1.65-2.42 3-1.61l12 7.3c1.21.74 1.21 2.48 0 3.22L9 20.91c-1.35.81-3 .01-3-1.61Z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><rect x="5" y="3" width="5" height="18" rx="1.8" fill="currentColor" stroke="none"/><rect x="14" y="3" width="5" height="18" rx="1.8" fill="currentColor" stroke="none"/></symbol>
+<symbol id="prev" viewBox="0 0 24 24"><path d="M5 4v16" stroke-width="3"/><path d="M19.8 5.5c0-1.2-1.1-1.8-2.1-1.2L6.6 10.9c-.85.47-.86 1.72 0 2.2l11.1 6.6c1 .6 2.1 0 2.1-1.2z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="steps" viewBox="0 0 24 24"><path d="M3 5h16M3 11h10M3 17h6"/><path d="m16 13 5 3.4-5 3.5z" fill="currentColor"/></symbol>
+<symbol id="one" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m10 8.5 5 3.5-5 3.5z" fill="currentColor" stroke-width="1.5"/></symbol>
+<symbol id="repeat" viewBox="0 0 24 24"><path d="m16 2 3 3-3 3M3 11V9a4 4 0 0 1 4-4h12M8 22l-3-3 3-3m13-3v2a4 4 0 0 1-4 4H5m6-8 1.5-1.1v4.6"/></symbol>
+<symbol id="clock" viewBox="0 0 24 24"><path d="M3.5 18a9.5 9.5 0 1 1 17 0M12 14l4-5m-9 3h.1M12 7h.1"/><circle cx="12" cy="14.5" r="1.4" fill="currentColor"/></symbol>
+<symbol id="guide" viewBox="0 0 24 24"><path d="M12 6C9 4 5 4 2 5v14c3-1 7-1 10 1 3-2 7-2 10-1V5c-3-1-7-1-10 1Zm0 0v14"/></symbol>
+<symbol id="sound" viewBox="0 0 24 24"><path d="M4 10v5M8 6v13m4-16v18m4-15v13m4-10v6" stroke-width="2.6"/></symbol>
+<symbol id="star" viewBox="0 0 24 24"><path d="M12 1Q13 11 23 12Q13 13 12 23Q11 13 1 12Q11 11 12 1" stroke="none" fill="currentColor"/></symbol>
+<symbol id="cards" viewBox="0 0 40 40"><g stroke="#386951" stroke-width="1.8" stroke-linejoin="round"><rect x="4" y="7" width="22" height="25" rx="3" transform="rotate(-13 15 18)" fill="#80bc8b"/><rect x="12" y="7" width="22" height="26" rx="3" transform="rotate(9 23 20)" fill="#fffef1"/><g transform="rotate(9 23 20)"><circle cx="27" cy="14" r="2.6" fill="#ffbf42" stroke="none"/><path d="m14 28 6-9 5 6 3-3 4 6" fill="#a9d7ac" stroke-linecap="round"/></g></g></symbol>
+<symbol id="letters" viewBox="0 0 40 40"><path fill="#ffe294" stroke="#96611c" stroke-width="1.7" d="M5 28 27 6q2-2 5 1l2 2q2 2 0 4L12 34l-9 2Z"/><path d="M5 28l7 6-9 2Z" fill="#fffef6" stroke="#96611c" stroke-width="1.6"/><path d="M24 9l7 7" stroke="#96611c" stroke-width="1.7"/><path d="M27 6q2-2 5 1l2 2q2 2 0 4l-2 2-7-7Z" fill="#f6976e"/><path d="M5 18 10 6l5 12m-8-4h6m9 15h12m-15 5h15" fill="none" stroke="#96611c" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"/></symbol>
+<symbol id="story" viewBox="0 0 40 40"><g stroke="#426395" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9q8-4 16 2 8-6 16-2v22q-8-3-16 2-8-5-16-2Z" fill="#97b7ee"/><path d="M5 7q7-3 15 2 8-5 15-2v21q-8-2-15 2-7-4-15-2ZM20 9v21" fill="#fffdf2"/><path d="M24 15q3-2 7-1m-7 6q3-2 7-1M9 23l3-5 4 5" fill="none"/><circle cx="12" cy="13" r="2.4" fill="#eab049" stroke="none"/></g></symbol>
+<symbol id="chat" viewBox="0 0 40 40"><g stroke="#a14e45" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round"><path d="M16 13h14q6 0 6 6v6q0 4-4 5v5l-7-5h-9q-5 0-5-5v-7q0-5 5-5" fill="#eea28d"/><path d="M10 6h13q5 0 5 5v8q0 5-5 5h-8l-7 5v-5q-4-1-4-5v-7q0-6 6-6Z" fill="#fff9f0"/><path d="M10 15h.1m5.9 0h.1m5.9 0h.1" stroke-width="3.1"/></g></symbol>
+<symbol id="seasonNotes" viewBox="0 0 40 40"><g stroke="#9b612e" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round"><circle cx="13" cy="14" r="6.5" fill="#ffca48"/><path d="M13 3v1.5M2.5 14H4M5 6l1.5 1.5M6.5 20.5 5 22M20 7l1.5-1.5M13 23v1.5"/><path d="M34 22V6L20 10v17M20 15l14-4" fill="#fff7c9" stroke="#46725c" stroke-width="2.3"/><g stroke="#406d56" fill="#7cbb80"><ellipse cx="15.4" cy="29.5" rx="5.5" ry="4.2" transform="rotate(-22 15.4 29.5)"/><ellipse cx="29.5" cy="24.7" rx="5.5" ry="4.2" transform="rotate(-22 29.5 24.7)"/></g></g></symbol>
+<symbol id="monthNotes" viewBox="0 0 40 40"><g stroke="#705395" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><rect x="4.5" y="7" width="29" height="26" rx="4" fill="#fffcf5"/><path d="M4.5 15V11q0-4 4-4h21q4 0 4 4v4Z" fill="#baa6e7"/><path d="M12 4v6m14-6v6" stroke-width="2.6"/><path d="M10 21h2m4 0h2m-8 5h2m4 0h2" stroke="#9978c3" stroke-width="2.8"/><path d="M30 30V18l6 3v4l-6-3" fill="#f2a89c" stroke="#954b54" stroke-width="2"/><ellipse cx="25.7" cy="31.7" rx="5" ry="3.7" transform="rotate(-20 25.7 31.7)" fill="#ffb2a2" stroke="#954b54"/></g></symbol>
+</svg>
+<div class="wrap">
+<header><div class="brand"><img src="logo.png" alt="伴读熊妈"><b>听读小站</b></div>
+<button id="help" aria-haspopup="dialog"><svg class="ic"><use href="#guide"/></svg>听读指南</button></header>
+<main>
+<div class="hero">
+<img class="scene" src="porch.webp" fetchpriority="high" alt="青蛙和蟾蜍坐在门廊上，看着春夜的星星">
+<div class="heroText">
+<div class="chapter">第 01 课<span></span>春天</div>
+<h1><img alt="Spring" src="title.svg"></h1>
+<p lang="en">Frog and Toad Are Friends</p>
+</div></div>
+<div class="panels">
+<section class="player" aria-label="音频播放器">
+<div class="status"><svg class="ic"><use href="#sound"/></svg><span id="status">准备播放</span><span class="dot">·</span><span id="page">第 2 页</span><span id="take" hidden></span></div>
+<h2 id="trackname" aria-live="polite">重点词汇闪卡</h2>
+<div id="caption" aria-live="polite" aria-atomic="true" hidden><p id="english" lang="en"></p><p id="chinese"></p></div>
+<div class="seek"><input id="progress" type="range" min="0" max="212.16" step=".01" value="0" aria-label="播放进度"><div class="time"><span id="current">0:00</span><span id="duration">3:32</span></div></div>
+<div class="controls">
+<button id="prevBtn" aria-label="上一条"><svg class="ic"><use href="#prev"/></svg></button>
+<button id="toggle" aria-label="播放"><svg class="ic"><use href="#play"/></svg></button>
+<button id="nextBtn" aria-label="下一条"><svg class="ic flip"><use href="#prev"/></svg></button>
+</div>
+<div class="extras">
+<label><svg class="ic"><use href="#clock"/></svg><span id="rateLabel">1.0× 倍速</span><select id="rate" aria-label="播放速度"><option value=".75">0.75× 慢速</option><option value=".9">0.9× 稍慢</option><option value="1" selected>1.0× 原速</option><option value="1.25">1.25× 稍快</option><option value="1.5">1.5× 快速</option></select></label>
+<span class="sep"></span>
+<label><svg class="ic"><use id="modeIcon" href="#one"/></svg><span id="modeLabel">单条播放</span><select id="mode" aria-label="播放模式"><option value="one">单条播放</option><option value="steps">顺序连播</option><option value="repeat">单曲循环</option></select></label>
+</div>
+<audio id="audio" preload="none" playsinline webkit-playsinline></audio>
+<div id="message" role="status" hidden></div>
+</section>
+<section class="list" aria-labelledby="listtitle">
+<div class="listHeading"><h2 id="listtitle">本课音频</h2><span>6 条 · 10 分 38 秒</span></div>
+<div id="tracks"></div>
+<noscript>请在浏览器中打开音频。<a href="audio/words.mp3">词汇闪卡</a> · <a href="audio/sentences.mp3">高频词句</a> · <a href="audio/retell.mp3">故事复述</a> · <a href="audio/answers.mp3">示范问答</a> · <a href="audio/seasons.mp3">四季歌</a> · <a href="audio/months.mp3">月份歌</a></noscript>
+</section>
+</div>
+</main>
+<footer><svg class="ic"><use href="#star"/></svg>伴读熊妈原创<svg class="ic"><use href="#star"/></svg></footer>
+</div>
+<div class="veil" id="guidebox" hidden>
+<section role="dialog" aria-modal="true" aria-labelledby="guideTitle" class="guide">
+<button id="close" aria-label="关闭指南"><svg class="ic" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+<h2 id="guideTitle">陪孩子听一遍 Spring</h2>
+<p><strong>第 2、3 页 · 看图跟读</strong>先指着闪卡听单词，再选「高频词句跟读」。看英文和中文，找出黄色标记的词。每句读两遍，第二遍试着一起说。</p>
+<p><strong>第 2 页 · 听歌找一找</strong>播放「四季歌」或「月份歌」，唱到的英文会亮起。下方是中文意思。月份歌唱到后半段，看到「轮到你唱」就接着唱出这个月份。</p>
+<p><strong>第 5 页 · 看图自己说</strong>按图上的 1–9 号听问题，每题留 5 秒。还没说完就按暂停。</p>
+<p><strong>第 6 页 · 对照示范</strong>先说自己的答案，再听 Baby Bear 怎么说。意思相同，换个说法也可以。</p>
+<p class="fine">页码以任务清单为第 1 页。若手里的作业单从闪卡开始，请将标注的页码减 1。<br>默认每条播完就停。点「单条播放」可以改成连播或循环，点「倍速」可以放慢语速。</p>
+<button id="ok">知道了</button>
+</section></div>
+<script src="player.js"></script>
+</body></html>
