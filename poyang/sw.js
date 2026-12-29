@@ -1,7 +1,7 @@
 // Cache only this game. The other games on this Pages site have separate versions.
 const home = self.registration.scope, entry = home+'index.html';
-const scene='battle-6033f45285.js',audio='fx-557ce25bba.js';
-const bucket='poyang-play-'+scene;
+const scene='battle-1003b29edd.js',audio='fx-557ce25bba.js';
+const bucket='poyang-play-'+scene, streamed=true, launch=home+'?v=19';
 const assets=new Set([home+scene,home+audio]);
 async function prime(c,url) {
  const r=await fetch(url,{cache:'force-cache'})
@@ -15,8 +15,8 @@ async function saveIndex(c,res) {
 }
 self.addEventListener('install', e=>e.waitUntil((async()=>{
  const c=await caches.open(bucket)
- const page=await fetch(home,{cache:'force-cache'})
- await prime(c,home+scene)
+ const page=await fetch(launch,{cache:'force-cache'})
+ if(!streamed)await prime(c,home+scene)
  if(!await saveIndex(c,page))await saveIndex(c,await fetch(home,{cache:'reload'}))
  await self.skipWaiting()
 })()))
@@ -38,7 +38,7 @@ self.addEventListener('fetch',e=>{
  if(assets.has(url)){
   e.respondWith(caches.open(bucket).then(c=>c.match(url)).catch(()=>null).then(saved=>saved||fetch(req)));return
  }
- if(req.mode!=='navigate'||(url!==home&&url!==entry))return;
+ if(req.mode!=='navigate'||(url!==home&&url!==entry&&url!==launch))return;
  const cached=caches.open(bucket).then(c=>c.match(home)).catch(()=>null)
  const refresh=fetch(req)
  e.waitUntil(refresh.then(r=>{const copy=r.clone();return caches.open(bucket).then(c=>saveIndex(c,copy))}).catch(()=>{}))
@@ -47,6 +47,6 @@ self.addEventListener('fetch',e=>{
   if (!local)return refresh
   const safe=refresh.then(r=>r.ok?r:local,()=>local)
   if (req.cache==='reload'||req.cache==='no-cache')return safe
-  return Promise.race([safe,new Promise(resolve=>setTimeout(()=>resolve(local),120))])
+  return Promise.race([safe,new Promise(resolve=>setTimeout(()=>resolve(local),30))])
  })())
 })
