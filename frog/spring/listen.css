@@ -113,7 +113,7 @@ main{margin:0 7px}.hero{height:136px}.hero h1 img{width:99px}.hero p{font-size:1
 .list{padding:9px 7px 7px}.listHeading{margin-bottom:5px}
 .row{min-height:54px;padding:6px 7px;gap:7px}.info strong{font-size:15px}.pic{width:36px;height:36px}.info small{font-size:11px}.playmark{width:26px;height:26px}
 }
-/* The page 2 follow-along line occupies the title area, directly above the scrubber. */
+
 .brand img{display:block;width:79px;height:79px;object-fit:contain}
 .brand b{font-size:19px;letter-spacing:1.5px;border:0;margin-left:12px;padding:0}
 #caption{display:flex;flex-direction:column;align-items:stretch;justify-content:center;min-height:85px;margin:3px 0 4px;line-height:1.4}
@@ -144,8 +144,8 @@ main{margin:0 7px}.hero{height:136px}.hero h1 img{width:99px}.hero p{font-size:1
  .player.bilingual{padding-top:8px}
 }
 
-/* Fit the two songs in the existing lesson list. */
-#trackname.song{letter-spacing:0;font-size:clamp(19px,2.05vw,25px)}
+
+
 @media(min-width:761px){
 .panels{padding:24px 0}
 .row{min-height:60px;padding-block:6px}
@@ -155,7 +155,7 @@ main{margin:0 7px}.hero{height:136px}.hero h1 img{width:99px}.hero p{font-size:1
 @media(max-width:760px){
 .row{min-height:53px;padding-block:5px}
 .info small{margin-top:1px}
-#trackname.song{font-size:clamp(17px,5.15vw,22px)}
+
 }
 @media(max-height:820px) and (max-width:760px){
 .hero{height:clamp(125px,18.5vh,155px)}
@@ -163,25 +163,3 @@ main{margin:0 7px}.hero{height:136px}.hero h1 img{width:99px}.hero p{font-size:1
 .list{padding-top:9px}
 }
 
-/* One stable line of lyrics with the meaning directly underneath. */
-#caption.lyrics{min-height:92px;line-height:1.32;position:relative}
-#caption.lyrics #english{font-size:27px;letter-spacing:0;line-height:1.48}
-#caption.lyrics #english span{display:inline-block;position:relative;line-height:1.22;border-radius:.29em}
-#caption.lyrics #english span.sung{background:#ffe186;color:#152f50;box-shadow:0 0 0 .085em #ffe186}
-#caption.lyrics #chinese{font-size:18px;color:#4c6379;margin-top:6px;line-height:1.45}
-#caption.lyrics #chinese .sung{color:#163e70;font-weight:700;text-decoration:underline solid #efbf42 .13em;text-underline-offset:.21em}
-#caption.lyrics.instrumental #chinese{font-size:16px;margin-top:3px}
-@media(max-width:760px){
- #caption.lyrics{min-height:70px;margin:2px -5px 1px}
- #caption.lyrics #english{font-size:24px}
- #caption.lyrics #chinese{font-size:16px;margin-top:3px}
-}
-@media(max-width:360px),(max-height:750px) and (max-width:760px){
- #caption.lyrics{min-height:60px;margin-top:0}
- #caption.lyrics #english{font-size:21px}
- #caption.lyrics #chinese{font-size:14px;margin-top:2px}
-}
-
-.player.singing #take{color:#196249;font-weight:700;background:#dff6e9;border-radius:1em;padding:0 .63em;line-height:1.4}
-.player.singing #take::before{content:none}
-.player.singing .status{min-height:24px}
